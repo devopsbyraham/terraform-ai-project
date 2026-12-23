@@ -28,11 +28,6 @@ env:
   TF_VAR_aws_region: ${{ inputs.aws_region || vars.AWS_REGION }}
   TF_STATE_BUCKET: ${{ inputs.state_bucket || secrets.BUCKET_NAME }}
 
-# Prevent concurrent applies from modifying state at the same time.
-concurrency:
-  group: cd-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   apply:
     name: Terraform Apply
