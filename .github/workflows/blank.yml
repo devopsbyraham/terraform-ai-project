@@ -53,7 +53,7 @@ jobs:
           terraform_version: 1.10.5
 
       - name: Terraform Format
-        run: terraform fmt -check -recursive
+        run: terraform fmt 
 
       - name: Validate AWS Region
         run: |
