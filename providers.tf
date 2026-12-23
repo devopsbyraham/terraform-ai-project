@@ -35,3 +35,15 @@ provider "kubectl" {
     args        = ["eks", "get-token", "--cluster-name", aws_eks_cluster.scaler_retail_store_cluster.name, "--region", local.region]
   }
 }
+
+
+provider "aws" {
+  region = var.aws_region
+}
+
+
+variable "aws_region" {
+  description = "AWS deployment region"
+  type        = string
+}
+
